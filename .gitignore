@@ -1,0 +1,10 @@
+# Generated SD-card images and local VM state
+/images/
+/.vagrant/
+
+# Rust build artifacts (keep Cargo.lock tracked)
+target/
+
+# Buildroot downloads and generated output
+/buildroot/dl/
+/buildroot/output/
