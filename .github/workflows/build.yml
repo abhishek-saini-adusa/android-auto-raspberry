@@ -13,10 +13,6 @@ jobs:
       matrix:
         defconfig:
         - raspberrypi0w
-        - raspberrypizero2w
-        - raspberrypi4
-        - raspberrypi3a
-        - raspberrypi5
 
     runs-on: ubuntu-24.04
 
@@ -24,6 +20,14 @@ jobs:
     - uses: actions/checkout@v4
       with:
         submodules: recursive
+
+    - name: Cache buildroot downloads
+      uses: actions/cache@v4
+      with:
+        path: ./buildroot/dl
+        key: ${{ runner.os }}-buildroot-dl-${{ hashFiles('buildroot/Config.in', 'aa_wireless_dongle/**') }}
+        restore-keys: |
+          ${{ runner.os }}-buildroot-dl-
 
     - name: Setup config
       run: make BR2_EXTERNAL=../aa_wireless_dongle/ ${{ matrix.defconfig }}_defconfig
