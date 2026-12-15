@@ -25,7 +25,7 @@ jobs:
       uses: actions/cache@v4
       with:
         path: ./buildroot/dl
-        key: ${{ runner.os }}-buildroot-dl-${{ hashFiles('buildroot/Config.in', 'aa_wireless_dongle/**') }}
+        key: ${{ runner.os }}-buildroot-dl-${{ hashFiles('buildroot/Config.in', 'aa_wireless_dongle/external.mk') }}
         restore-keys: |
           ${{ runner.os }}-buildroot-dl-
 
